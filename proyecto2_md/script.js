@@ -58,55 +58,72 @@ const palabras = [
   "hechicero", "historia", "horizonte", "hospital", "izquierda", "jardineria", "jerarquia", "juventud", "kilogramo", "laberinto"
 ];
 
-const vidas = 3;
+
 const cedula = "33203591";
 
 let palabrasUsadas = [];
 startGame();
-let continuar = true;
 
 async function startGame(){
-
-let opcion;
-let input;
-
-while(continuar) {
-
+    let getLetras;
+    let continuar = true;
+    let input;
+    let palabraAhorcado;
+    let random;
+    while(continuar) {
+        
     if (palabrasUsadas.length == palabras.length) {
         console.log('Ha completado el juego. puede salir del juego');
         continuar= false;
-    } else {
-
-      //  input = await getUserInput(' introduce cualquier cosa para jugar y si quieres salir pon la cedula');
-        
-        if (input = cedula) {
+        return;
+    }
+    
+      input = await getUserInput(' introduce cualquier cosa para jugar y si quieres salir pon la cedula');
+      let vidas = 3;  
+        if (input == cedula || getLetras== cedula) {
             console.log('ha salido del juego')
             continuar = false;
-        }
-    } else {}
-        // do {
+        } else { 
+            do {
+                random = Math.floor(Math.random() * palabras.length)
+                palabraAhorcado = palabras[random];
+                } while (palabrasUsadas.includes(palabras[random]));
+
+                palabrasUsadas.push(palabras[random]);
+                console.log(palabraAhorcado);
+                let progreso = palabraAhorcado.split("");
+                let  letras = palabraAhorcado.split("").map(() => "_");
+
+
                 
-        //         if (palabrasUsadas.includes(palabras[random]) ) {
+                while (vidas > 0 && letras.includes("_")) {
+                    console.log('Bienvenido al Ahorcado');
+                    console.log('Usted tiene', vidas, "vidas");
+                    console.log("Palabra: " + letras.join(" "));
+                    getLetras = await getUserInput(' introduce una letra');
                     
-        //         } else {
-        //             console.log("Bienvenido al juego usted empieza con", vidas, "vidas");
-        //             console.log(palabras[random]); 
-        //             palabrasUsadas.push(palabras[random]);
-        //             console.log(palabras[random]); 
-        //         }
-        //     } while (palabrasUsadas.includes(palabras[random]))
-                
-        //         if (opcion == cedula){
-        //             console.log("ha salido del programa");
-        //         } else {
-        //             console.log("sigue el juego");
-        //         }
-
-        //     }
+                    if(progreso.includes(getLetras))
+                        for (let i = 0; i < letras.length; i++) {
+                    if (getLetras === progreso[i]){
+                        letras[i] = getLetras;
+                        console.log(letras[i]);
+                    }
+                    } else {
+                        vidas = vidas -1;
+                    }
+                console.log("Palabra: " + letras.join(" "));
+            }
+                if (vidas == 3 || vidas == 2 || vidas == 1) {
+                    console.log("ha adivinado la palabra"); 
+                } else {
+                console.log("------------------------------------------------------");
+                console.log("ha perdido");
+                }
+            }
             
-        //     return rl.close(); // Linea que hace que el programa se cierre una vez termine el juego. No la borres ni comentes.
-        // }
-}
-
+            
+            
+        }
+        return rl.close(); // Linea que hace que el programa se cierre una vez termine el juego. No la borres ni comentes.
 }
 
